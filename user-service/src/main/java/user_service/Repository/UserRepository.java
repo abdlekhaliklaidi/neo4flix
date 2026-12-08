@@ -23,4 +23,11 @@ public interface UserRepository
         RETURN coalesce(max(u.id), 0)
         """)
     Long findMaxUserId();
+
+    @Query("""
+    MATCH (u:User {id: $id})
+    SET u.twoFactorSecret = $secret
+    RETURN u
+    """)
+    Optional<User> updateTwoFactorSecret(Long id, String secret);
 }

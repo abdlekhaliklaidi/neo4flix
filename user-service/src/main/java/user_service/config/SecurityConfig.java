@@ -45,7 +45,9 @@ public class SecurityConfig {
 
                 // Register + Login
                 .requestMatchers(
-                    "/api/auth/**"
+                    // "/api/auth/**"
+                    "/api/auth/register",
+                    "/api/auth/login"
                 ).permitAll()
 
                 // Swagger

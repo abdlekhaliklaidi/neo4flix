@@ -1,15 +1,15 @@
+
 package user_service.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Node;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Node("User")
 public class User {
 
     @Id
-    // @GeneratedValue
     private Long id;
 
     private String username;
@@ -19,6 +19,12 @@ public class User {
     private String password;
 
     private String role;
+
+    private boolean twoFactorEnabled = false;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonIgnore
+    private String twoFactorSecret;
 
     public User() {
     }
@@ -75,5 +81,21 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public boolean isTwoFactorEnabled() {
+        return twoFactorEnabled;
+    }
+
+    public void setTwoFactorEnabled(boolean twoFactorEnabled) {
+        this.twoFactorEnabled = twoFactorEnabled;
+    }
+
+    public String getTwoFactorSecret() {
+        return twoFactorSecret;
+    }
+
+    public void setTwoFactorSecret(String twoFactorSecret) {
+        this.twoFactorSecret = twoFactorSecret;
     }
 }
