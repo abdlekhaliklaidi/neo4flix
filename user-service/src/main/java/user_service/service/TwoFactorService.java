@@ -5,6 +5,8 @@ import com.warrenstrange.googleauth.GoogleAuthenticator;
 import com.warrenstrange.googleauth.GoogleAuthenticatorKey;
 import org.springframework.stereotype.Service;
 import user_service.security.EncryptionService;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class TwoFactorService {
@@ -44,4 +46,25 @@ public class TwoFactorService {
             return false;
         }
     }
+
+    public String decryptSecret(String encryptedSecret) {
+    return encryptionService.decrypt(encryptedSecret);
+}
+
+public String generateOtpAuthUrl(String username, String secret) {
+
+    String issuer = "Neo4Flix";
+
+    String label = URLEncoder.encode(
+            issuer + ":" + username,
+            StandardCharsets.UTF_8
+    );
+
+    return "otpauth://totp/" + label
+            + "?secret=" + secret
+            + "&issuer=" + issuer
+            + "&algorithm=SHA1"
+            + "&digits=6"
+            + "&period=30";
+}
 }

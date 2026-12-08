@@ -23,7 +23,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository) {
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            UserRepository userRepository) {
 
         this.jwtService = jwtService;
         this.userRepository = userRepository;
@@ -39,7 +41,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-
             filterChain.doFilter(request, response);
             return;
         }
@@ -47,21 +48,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
 
         try {
-
-            if (jwtService.isTokenValid(token)) {
+            // Only access tokens can authenticate protected requests
+            if (jwtService.isAccessTokenValid(token)) {
 
                 String username = jwtService.extractUsername(token);
 
                 if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                    User user =
-                            userRepository
-                                    .findByUsername(username)
-                                    .orElse(null);
+                    User user = userRepository
+                            .findByUsername(username)
+                            .orElse(null);
 
                     if (user != null) {
 
-                        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                        UsernamePasswordAuthenticationToken authentication =
+                                new UsernamePasswordAuthenticationToken(
                                         user,
                                         null,
                                         List.of(
@@ -78,7 +79,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
         } catch (Exception e) {
-            // Invalid token → request remains unauthenticated
+            
         }
 
         filterChain.doFilter(request, response);

@@ -1,3 +1,4 @@
+
 package user_service.dto;
 
 public class AuthResponse {
@@ -7,6 +8,10 @@ public class AuthResponse {
     private String username;
     private String role;
 
+    private boolean requiresTwoFactor;
+    private String challengeToken;
+
+    // Normal authentication response
     public AuthResponse(
             String token,
             Long userId,
@@ -17,6 +22,13 @@ public class AuthResponse {
         this.userId = userId;
         this.username = username;
         this.role = role;
+        this.requiresTwoFactor = false;
+    }
+
+    // Response when 2FA verification is required
+    public AuthResponse(String challengeToken) {
+        this.challengeToken = challengeToken;
+        this.requiresTwoFactor = true;
     }
 
     public String getToken() {
@@ -33,5 +45,13 @@ public class AuthResponse {
 
     public String getRole() {
         return role;
+    }
+
+    public boolean isRequiresTwoFactor() {
+        return requiresTwoFactor;
+    }
+
+    public String getChallengeToken() {
+        return challengeToken;
     }
 }
