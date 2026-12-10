@@ -1,22 +1,20 @@
 
 package user_service.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 public class TwoFactorVerifyRequest {
 
     @NotNull
-    @Min(100000)
-    @Max(999999)
-    private Integer code;
+    @Pattern(regexp = "^\\d{6}$", message = "Code must contain exactly 6 digits")
+    private String code;
 
-    public Integer getCode() {
+    public String getCode() {
         return code;
     }
 
-    public void setCode(Integer code) {
+    public void setCode(String code) {
         this.code = code;
     }
 }

@@ -93,9 +93,11 @@ public class AuthController {
         if (authenticatedUser instanceof User user) {
             return user.getUsername();
         }
+
+        return authentication.getName();
     }
 
-    return getAuthenticatedUsername(principal);
+    return principal.getName();
 }
     
     @PostMapping("/2fa/setup")
@@ -122,7 +124,8 @@ public ResponseEntity<?> setupTwoFactor(Principal principal) {
     try {
         authService.enableTwoFactor(
                 getAuthenticatedUsername(principal),
-                request.getCode()
+                // request.getCode()
+                Integer.parseInt(request.getCode())
         );
 
         return ResponseEntity.ok(
@@ -146,7 +149,8 @@ public ResponseEntity<?> verifyTwoFactorLogin(
         return ResponseEntity.ok(
                 authService.verifyTwoFactorLogin(
                         request.getChallengeToken(),
-                        request.getCode()
+                        // request.getCode()
+                        Integer.parseInt(request.getCode())
                 )
         );
 

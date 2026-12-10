@@ -11,7 +11,7 @@ import {AuthService} from '../../core/auth.service';
   selector: 'app-movie-details',
   standalone: true,
 
-  imports: [RouterLink],
+  // imports: [RouterLink],
   templateUrl: './movie-details.component.html',
   styleUrl: './movie-details.component.css'
 })

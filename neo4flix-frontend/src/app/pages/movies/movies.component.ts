@@ -811,4 +811,8 @@ this.api.createMovie(movieData).subscribe({
 
     this.msg = 'Unable to load movies.';
   }
+
+  goToSecurity(): void {
+  this.router.navigate(['/security']);
+}
 }

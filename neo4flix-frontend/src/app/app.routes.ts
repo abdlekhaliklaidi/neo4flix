@@ -114,6 +114,21 @@ export const routes: Routes = [
       )
   },
 
+{
+  path: 'security',
+
+  canActivate: [
+    authGuard
+  ],
+
+  loadComponent: () =>
+    import(
+      './pages/security/security'
+    ).then(
+      m => m.SecurityComponent
+    )
+},
+
   {
   path: 'error/:code',
 

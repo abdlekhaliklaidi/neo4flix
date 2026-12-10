@@ -1,0 +1,152 @@
+
+<div class="security-page">
+
+  <header class="security-navbar">
+    <div class="logo">Neo4flix</div>
+
+    <button
+      type="button"
+      class="back-btn"
+      (click)="goBack()"
+    >
+      ← Back to Movies
+    </button>
+  </header>
+
+  <main class="security-content">
+
+    <section class="security-card">
+
+      <div class="security-icon">
+        🔐
+      </div>
+
+      <h1>Security Settings</h1>
+
+      <p class="subtitle">
+        Protect your Neo4flix account with two-factor authentication.
+      </p>
+
+      <div class="user-details">
+        <span>Account</span>
+        <strong>{{ auth.user()?.username }}</strong>
+      </div>
+
+      @if (message) {
+        <div class="success-message">
+          ✓ {{ message }}
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (!qrCode && !message) {
+
+        <div class="setup-section">
+
+          <h2>Two-Factor Authentication</h2>
+
+          <p>
+            Add an extra layer of security. You will need an
+            authenticator app when signing in.
+          </p>
+
+          <button
+            type="button"
+            class="primary-btn"
+            [disabled]="loading"
+            (click)="setupTwoFactor()"
+          >
+            @if (loading) {
+              Generating QR Code...
+            } @else {
+              Enable Two-Factor Authentication
+            }
+          </button>
+
+        </div>
+
+      }
+
+      @if (qrCode) {
+
+        <div class="qr-section">
+
+          <h2>Scan the QR Code</h2>
+
+          <p>
+            Open your authenticator app and scan this QR Code.
+          </p>
+
+          <div class="qr-container">
+            <img
+              [src]="'data:image/png;base64,' + qrCode"
+              alt="Two-factor authentication QR Code"
+              width="250"
+              height="250"
+            />
+          </div>
+
+          <p class="instruction">
+            After scanning, enter the 6-digit code generated
+            by your authenticator app.
+          </p>
+
+          <form (ngSubmit)="enableTwoFactor()">
+
+            <label for="verification-code">
+              Verification Code
+            </label>
+
+            <input
+              id="verification-code"
+              type="text"
+              name="code"
+              [(ngModel)]="code"
+              maxlength="6"
+              minlength="6"
+              pattern="[0-9]{6}"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              required
+            />
+
+            <button
+              type="submit"
+              class="primary-btn"
+              [disabled]="enabling || !/^\d{6}$/.test(code)"
+              [disabled]="enabling || !isCodeValid()"
+            >
+              @if (enabling) {
+                Verifying...
+              } @else {
+                Verify & Enable
+              }
+            </button>
+
+          </form>
+
+        </div>
+
+      }
+
+      @if (message) {
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="goBack()"
+        >
+          Return to Movies
+        </button>
+      }
+
+    </section>
+
+  </main>
+
+</div>

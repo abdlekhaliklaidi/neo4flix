@@ -8,7 +8,8 @@ import { AuthService } from '../../core/auth.service';
 @Component({
   selector: 'app-ratings',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
+  // RouterLink
   templateUrl: './ratings.component.html',
   styleUrl: './ratings.component.css'
 })

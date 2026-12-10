@@ -54,6 +54,16 @@
 
       </div>
 
+      @if (isLoggedIn()) {
+  <button
+    class="ratings-btn"
+    type="button"
+    (click)="goToSecurity()"
+  >
+    🔐 Security
+  </button>
+}
+
       <!-- LOGOUT -->
       @if (isLoggedIn()) {
       <button

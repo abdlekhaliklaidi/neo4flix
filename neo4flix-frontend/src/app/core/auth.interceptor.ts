@@ -1,3 +1,4 @@
+
 import { inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
@@ -19,31 +20,28 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-const token = localStorage.getItem('token');
+  const token = localStorage.getItem('token');
 
-const isAuthRequest =
-  req.url.includes('/api/auth/login') ||
-  req.url.includes('/api/auth/register');
+  const isAuthRequest =
+    req.url.includes('/api/auth/login') ||
+    req.url.includes('/api/auth/register') ||
+    req.url.includes('/api/auth/2fa/verify');
 
-let authReq = req;
+  let authReq = req;
 
-if (token && !isAuthRequest) {
-  authReq = req.clone({
-    setHeaders: {
-      Authorization: `Bearer ${token}`
-    }
-  });
-}
+  if (token && !isAuthRequest) {
+    authReq = req.clone({
+      setHeaders: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+  }
 
   return next(authReq).pipe(
 
     catchError((error: HttpErrorResponse) => {
 
-      if (error.status === 401 && token) {
-
-        console.warn(
-          'Authentication failed. Checking session...'
-        );
+      if (error.status === 401 && token && !isAuthRequest) {
 
         localStorage.removeItem('user');
         localStorage.removeItem('token');
