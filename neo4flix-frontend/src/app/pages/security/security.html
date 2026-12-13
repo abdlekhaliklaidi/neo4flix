@@ -83,13 +83,17 @@
           </p>
 
           <div class="qr-container">
-            <img
-              [src]="'data:image/png;base64,' + qrCode"
-              alt="Two-factor authentication QR Code"
-              width="250"
-              height="250"
-            />
-          </div>
+  @if (qrCode) {
+    <img
+  [src]="'data:image/png;base64,' + qrCode"
+  alt="Two-factor authentication QR Code"
+  width="250"
+  height="250"
+  (error)="onQrImageError()"
+  (load)="onQrImageLoaded()"
+    />
+  }
+</div>
 
           <p class="instruction">
             After scanning, enter the 6-digit code generated
@@ -119,7 +123,6 @@
             <button
               type="submit"
               class="primary-btn"
-              [disabled]="enabling || !/^\d{6}$/.test(code)"
               [disabled]="enabling || !isCodeValid()"
             >
               @if (enabling) {

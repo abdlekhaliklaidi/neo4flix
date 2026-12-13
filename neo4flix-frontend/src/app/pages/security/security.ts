@@ -39,15 +39,20 @@ export class SecurityComponent {
 
     this.auth.setupTwoFactor().subscribe({
 
-      next: (response) => {
+next: (response) => {
+  console.log('QR Code received:', !!response.qrCode);
+  console.log('QR Code length:', response.qrCode?.length);
+  console.log('QR Code prefix:', response.qrCode?.substring(0, 20));
 
-        console.log('QR Code received:', !!response.qrCode);
-        console.log('QR Code length:', response.qrCode?.length);
+  if (!response.qrCode) {
+    this.errorMessage = 'Backend did not return a QR Code.';
+    this.loading = false;
+    return;
+  }
 
-        this.qrCode = response.qrCode;
-        this.loading = false;
-
-      },
+  this.qrCode = response.qrCode;
+  this.loading = false;
+},
 
       error: (error: HttpErrorResponse) => {
 
@@ -107,5 +112,14 @@ export class SecurityComponent {
 
   isCodeValid(): boolean {
   return /^\d{6}$/.test(this.code);
+}
+
+  onQrImageLoaded(): void {
+  console.log('QR image loaded successfully');
+}
+
+onQrImageError(): void {
+  console.error('Failed to load QR image');
+  this.errorMessage = 'Unable to display QR Code image.';
 }
 }
