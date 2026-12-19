@@ -57,6 +57,7 @@ public class SecurityConfig {
                     .pathMatchers(
                             "/api/auth/login",
                             "/api/auth/register",
+                            "/api/auth/2fa/verify",
                         //     "/api/movies/**",
                             "/actuator/health",
                             "/actuator/gateway/**"
