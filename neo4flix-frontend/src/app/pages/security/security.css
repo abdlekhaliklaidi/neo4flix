@@ -121,9 +121,10 @@ h2 {
 
 .qr-container {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
   margin: 20px auto;
+  min-height: 270px;
 }
 
 .qr-container img {

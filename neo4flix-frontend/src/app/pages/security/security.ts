@@ -1,5 +1,4 @@
-
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -26,7 +25,8 @@ export class SecurityComponent {
 
   constructor(
     public auth: AuthService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   setupTwoFactor(): void {
@@ -52,6 +52,12 @@ next: (response) => {
 
   this.qrCode = response.qrCode;
   this.loading = false;
+
+  console.log('Loading:', this.loading);
+  console.log('QR exists:', !!this.qrCode);
+  console.log('QR length:', this.qrCode?.length);
+
+  this.cdr.detectChanges();
 },
 
       error: (error: HttpErrorResponse) => {
